@@ -52,6 +52,10 @@ return [
      * - 'immediate': recomputed synchronously on every save/delete, so
      *   the cached column is never stale, at the cost of one recompute
      *   per entry.
+     *
+     * Any other value throws
+     * Academe\LaravelJournal\Exceptions\InvalidBalanceUpdateMode rather
+     * than silently selecting a mode.
      */
     'balance_update' => 'on_commit',
 ];

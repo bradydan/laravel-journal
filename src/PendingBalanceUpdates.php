@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Academe\LaravelJournal;
 
+use Academe\LaravelJournal\Enums\BalanceUpdateMode;
+use Academe\LaravelJournal\Exceptions\InvalidBalanceUpdateMode;
 use Academe\LaravelJournal\Models\Journal;
 use Illuminate\Database\Connection;
 
@@ -50,12 +52,15 @@ class PendingBalanceUpdates
     /**
      * Record that a journal's cached balance is out of date; recompute
      * now or queue for the commit, depending on the configured mode.
+     *
+     * @throws InvalidBalanceUpdateMode when journal.balance_update is
+     *                                  not a recognised mode
      */
     public function record(Journal $journal): void
     {
         $connection = $journal->getConnection();
 
-        if (config('journal.balance_update', 'on_commit') !== 'on_commit'
+        if (BalanceUpdateMode::fromConfig() !== BalanceUpdateMode::OnCommit
             || $connection->transactionLevel() === 0
         ) {
             $journal->resetCurrentBalance();

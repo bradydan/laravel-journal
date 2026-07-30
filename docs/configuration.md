@@ -51,6 +51,8 @@ below for the `balance_update` trade-offs.
 - `'immediate'`: recomputes synchronously on every save/delete, so the
   cached column is never stale inside your own transaction, at the cost
   of one recompute per entry.
+- Any other value throws `InvalidBalanceUpdateMode` rather than silently
+  selecting a mode.
 - Running under Laravel Octane? Add
   `Academe\LaravelJournal\PendingBalanceUpdates::class` to
   `config('octane.flush')` so the batching state is reset between

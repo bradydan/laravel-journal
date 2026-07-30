@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Added
+- `Enums\BalanceUpdateMode` (`OnCommit` / `Immediate`) with a
+  `fromConfig()` resolver, now the single reader of
+  `journal.balance_update`. An unrecognised value throws the new
+  `InvalidBalanceUpdateMode` (a `JournalLogicException`) naming the bad
+  value and the valid ones, instead of being treated as immediate mode:
+  the previous `!== 'on_commit'` test made a typo silently give up
+  batching. Behaviour for the two valid values is unchanged.
 - `Journal::normalBalanceOn(?CarbonInterface $date = null)`: the journal's
   balance signed from its assigned ledger's normal balance side — an
   accountant-readable single-journal balance without summing the whole

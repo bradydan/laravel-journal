@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Academe\LaravelJournal\Exceptions\CheckpointNotRemovable;
 use Academe\LaravelJournal\Exceptions\CurrencyMismatch;
 use Academe\LaravelJournal\Exceptions\DebitsAndCreditsDoNotEqual;
+use Academe\LaravelJournal\Exceptions\InvalidBalanceUpdateMode;
 use Academe\LaravelJournal\Exceptions\InvalidCheckpointDate;
 use Academe\LaravelJournal\Exceptions\InvalidJournalEntryValue;
 use Academe\LaravelJournal\Exceptions\InvalidJournalMethod;
@@ -86,6 +87,7 @@ it('classes developer errors under LogicException', function (string $class) {
 })->with([
     [InvalidJournalMethod::class],
     [InvalidJournalEntryValue::class],
+    [InvalidBalanceUpdateMode::class],
     [InvalidJournalModel::class],
     [InvalidLedgerType::class],
     [InvalidTags::class],

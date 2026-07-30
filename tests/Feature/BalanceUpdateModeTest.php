@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Academe\LaravelJournal\Exceptions\InvalidBalanceUpdateMode;
 use Academe\LaravelJournal\Models\JournalTransaction;
 use Academe\LaravelJournal\TransactionGroup;
 use Illuminate\Support\Facades\DB;
@@ -122,6 +123,15 @@ it('recomputes on every write in immediate mode', function () {
     });
 
     expect($journal->fresh()->balance)->toEqual(Money::USD(500));
+});
+
+it('rejects an unknown mode rather than silently posting immediately', function () {
+    config(['journal.balance_update' => 'oncommit']);
+
+    $journal = makeUserJournal();
+
+    expect(fn () => $journal->credit(Money::USD(100)))
+        ->toThrow(InvalidBalanceUpdateMode::class, 'oncommit');
 });
 
 it('defers delete recomputes too', function () {
